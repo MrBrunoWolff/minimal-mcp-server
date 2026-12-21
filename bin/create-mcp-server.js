@@ -46,12 +46,14 @@ try {
     'tests',
     'docs',
     'examples',
-    'scripts',
+    'scripts/quality.mjs',
+    'scripts/test-server.ts',
     'package.json',
     'tsconfig.json',
+    'tsconfig.test.json',
+    'quality.config.json',
     'vite.config.ts',
-    'vitest.config.ts',
-    '.eslintrc.json',
+    '.oxlintrc.json',
     '.prettierrc',
     '.gitignore',
     'LICENSE',
@@ -61,6 +63,7 @@ try {
     'bunfig.toml',
   ];
 
+  fs.mkdirSync(path.join(projectDir, 'scripts'), { recursive: true });
   for (const file of filesToCopy) {
     const srcPath = path.join(templatePath, file);
     const destPath = path.join(projectDir, file);
@@ -75,6 +78,20 @@ try {
     }
   }
 
+  // Publishing tests only apply to the template repository.
+  const qualityPath = path.join(projectDir, 'quality.config.json');
+  const quality = JSON.parse(fs.readFileSync(qualityPath, 'utf8'));
+  quality.stages.code = quality.stages.code.filter(
+    (command) => !command.includes('scripts/publish-npm.test.mjs')
+  );
+  fs.writeFileSync(qualityPath, JSON.stringify(quality, null, 2) + '\n');
+  if (!fs.existsSync(path.join(projectDir, '.gitignore'))) {
+    fs.writeFileSync(
+      path.join(projectDir, '.gitignore'),
+      'node_modules/\ndist/\n.env\n'
+    );
+  }
+
   // Initialize git repository
   process.chdir(projectDir);
   execSync('git init', { stdio: 'inherit' });
@@ -85,19 +102,20 @@ try {
     const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
     packageJson.name = projectName;
     packageJson.description = `A Model Context Protocol server for ${projectName}`;
-    delete packageJson.bin; // Remove the create-mcp-server bin
-    fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
+    delete packageJson.bin;
+    delete packageJson.files;
+    fs.writeFileSync(
+      packageJsonPath,
+      JSON.stringify(packageJson, null, 2) + '\n'
+    );
   }
 
   console.log('');
   console.log('Installing dependencies...');
-  try {
-    // Try bun first, fallback to npm
-    execSync('bun install', { stdio: 'inherit' });
-  } catch {
-    console.log('Bun not found, falling back to npm...');
-    execSync('npm install', { stdio: 'inherit' });
-  }
+  execSync('bun install', { stdio: 'inherit' });
+  execSync('bun fmt --no-script package.json quality.config.json', {
+    stdio: 'inherit',
+  });
 
   console.log('');
   console.log('✅ Successfully created MCP server!');
@@ -107,7 +125,6 @@ try {
   console.log(
     '  bun run dev          # Start development server (recommended)'
   );
-  console.log('  npm run dev          # Alternative with npm');
   console.log('  bun test             # Run tests');
   console.log('  bun run build        # Build for production');
   console.log('');

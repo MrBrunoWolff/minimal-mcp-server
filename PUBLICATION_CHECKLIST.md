@@ -4,11 +4,11 @@
 
 ### Completed ✓
 
-- [x] **Core functionality**: MCP server with TypeScript, Vite, and Vitest
+- [x] **Core functionality**: MCP server with TypeScript, Vite, and Bun test
 - [x] **Example tools**: Text processing and math calculation tools implemented
 - [x] **Testing**: 15 comprehensive tests covering all functionality
 - [x] **Build system**: Vite configuration for ES modules and CommonJS
-- [x] **Development tools**: ESLint, Prettier, TypeScript configuration
+- [x] **Development tools**: Type-aware Bun lint, Bun fmt, TypeScript configuration
 - [x] **Documentation**: README, Getting Started guide, examples
 - [x] **CLI tool**: `create` command for project scaffolding
 - [x] **Package configuration**: Proper package.json with all fields
@@ -68,7 +68,7 @@ const templateRepo = 'https://github.com/YOUR-USERNAME/minimal-mcp-server.git';
 
 1. Go to <https://github.com/new>
 2. Repository name: `minimal-mcp-server`
-3. Description: "A minimal Model Context Protocol (MCP) server template built with TypeScript, Vite, and Vitest"
+3. Description: "A minimal Model Context Protocol (MCP) server template built with TypeScript, Vite, and Bun test"
 4. Make it public
 5. Don't initialize with README
 
@@ -113,8 +113,8 @@ npm run dev
 - **Runtime**: Node.js 18+
 - **Language**: TypeScript with full type safety
 - **Build**: Vite (fast builds, ES modules + CommonJS)
-- **Testing**: Vitest (fast, modern testing)
-- **Quality**: ESLint + Prettier
+- **Testing**: `bun test`
+- **Quality**: Type-aware Bun lint and Bun fmt
 - **MCP**: Official @modelcontextprotocol/sdk
 
 ### 📦 **What Gets Published**

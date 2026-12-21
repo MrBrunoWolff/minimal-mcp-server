@@ -41,24 +41,24 @@ function scenario(results) {
   };
 }
 
-test('already published version never invokes publish', async () => {
+await test('already published version never invokes publish', async () => {
   const s = scenario([visible]);
   await publishPackage(pkg, s.options);
   assert.deepEqual(s.calls, ['view']);
 });
 
-for (const [label, upload] of [
+for (const [label, upload] of /** @type {const} */ ([
   ['accepted upload', accepted],
   ['staged conflict', staged],
-]) {
-  test(`${label} waits for visibility without republishing`, async () => {
+])) {
+  await test(`${label} waits for visibility without republishing`, async () => {
     const s = scenario([missing, upload, missing, visible]);
     await publishPackage(pkg, s.options);
     assert.deepEqual(s.calls, ['view', 'publish', 'view', 'view']);
     assert.deepEqual(s.sleeps, [30_000]);
   });
 
-  test(`${label} fails if the version remains unavailable`, async () => {
+  await test(`${label} fails if the version remains unavailable`, async () => {
     const s = scenario([missing, upload, missing, missing, missing]);
     await assert.rejects(publishPackage(pkg, s.options), /still unavailable/);
     assert.equal(s.calls.filter((call) => call === 'publish').length, 1);
@@ -66,7 +66,7 @@ for (const [label, upload] of [
   });
 }
 
-test('auth errors and unrelated conflicts fail immediately', async () => {
+await test('auth errors and unrelated conflicts fail immediately', async () => {
   for (const stderr of [
     'npm error code EOTP',
     'npm error code E404',
@@ -80,7 +80,7 @@ test('auth errors and unrelated conflicts fail immediately', async () => {
   }
 });
 
-test('registry outages fail before publishing and during polling', async () => {
+await test('registry outages fail before publishing and during polling', async () => {
   const outage = {
     status: 1,
     stdout: JSON.stringify({ error: { code: 'E503' } }),
@@ -100,17 +100,17 @@ for (const [format, stdout] of [
   ['string', JSON.stringify(pkg.version)],
   ['array', JSON.stringify([pkg.version])],
 ]) {
-  test(`already published version in ${format} format never invokes publish`, async () => {
+  await test(`already published version in ${format} format never invokes publish`, async () => {
     const s = scenario([{ status: 0, stdout, stderr: '' }]);
     await publishPackage(pkg, s.options);
     assert.deepEqual(s.calls, ['view']);
   });
 
-  for (const [label, upload] of [
+  for (const [label, upload] of /** @type {const} */ ([
     ['accepted upload', accepted],
     ['staged conflict', staged],
-  ]) {
-    test(`${label} confirms ${format} response after polling`, async () => {
+  ])) {
+    await test(`${label} confirms ${format} response after polling`, async () => {
       const s = scenario([
         missing,
         upload,
@@ -124,7 +124,7 @@ for (const [format, stdout] of [
   }
 }
 
-test('unexpected registry responses fail before publishing and during polling', async () => {
+await test('unexpected registry responses fail before publishing and during polling', async () => {
   for (const value of [
     '1.0.0',
     [],

@@ -60,7 +60,7 @@ export async function handleMathTool(
       operationSymbol = '÷';
       break;
     default:
-      throw new Error(`Unknown operation: ${operation}`);
+      throw new Error(`Unknown operation: ${String(operation)}`);
   }
 
   return {

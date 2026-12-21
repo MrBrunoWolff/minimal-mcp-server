@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "A minimal Model Context Protocol (MCP) server template built with TypeScript, Vite, and Vitest",
+  "description": "A minimal Model Context Protocol (MCP) server template built with TypeScript, Vite, and Bun test",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -18,14 +18,14 @@
     "test:watch": "bun test --watch",
     "test:coverage": "bun test --coverage",
     "test:server": "bun scripts/test-server.ts",
-    "lint": "oxlint --deny-warnings",
-    "lint:fix": "oxlint --fix",
-    "type-check": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "lint": "bun lint --no-script --type-aware --deny-warnings",
+    "lint:fix": "bun lint --no-script --type-aware --fix",
+    "type-check": "bun check --no-script && bun check --no-script -p tsconfig.test.json",
     "clean": "rm -rf dist",
     "start": "bun dist/index.js",
     "prepublishOnly": "bun run build",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "bun fmt --no-script .",
+    "format:check": "bun fmt --no-script --check .",
     "audit": "bun audit --audit-level=high",
     "licenses": "bun pm licenses --prod",
     "check:ci": "node scripts/quality.mjs",
@@ -58,7 +58,18 @@
     "README.md",
     "LICENSE",
     "docs",
-    "examples"
+    "examples",
+    "quality.config.json",
+    "scripts/quality.mjs",
+    "src",
+    "tests",
+    "scripts/test-server.ts",
+    "tsconfig.json",
+    "tsconfig.test.json",
+    "vite.config.ts",
+    ".oxlintrc.json",
+    ".prettierrc",
+    "bunfig.toml"
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "latest"
@@ -66,9 +77,6 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "latest",
-    "oxlint": "latest",
-    "prettier": "latest",
-    "typescript": "latest",
     "vite": "latest"
   },
   "engines": {
