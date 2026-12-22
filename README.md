@@ -16,7 +16,22 @@ node node_modules/@mrbrunowolff/minimal-mcp-server/dist/index.js
 
 The server communicates over stdio. Configure your MCP client to launch `node` with the absolute path to the installed `dist/index.js`; see the [client setup](docs/development.md#mcp-client-integration).
 
-To develop your own tools, use the Bun version declared in the repository’s package manifest and clone the source:
+## Create a project
+
+Use Node.js 24 or later for development. With npm alone, run:
+
+```sh
+npx @mrbrunowolff/minimal-mcp-server my-server --package-manager npm
+cd my-server
+npm run check:ci
+node dist/index.js
+```
+
+The generator prefers Bun when installed and otherwise uses npm. Use `--package-manager bun` for Bun 1.5 projects or `--no-install` to write files only. The npm path uses TypeScript, Vitest and standalone lint and format tools. Neither the npm project nor the published server requires Bun.
+
+## Contribute to the template
+
+The repository uses Bun 1.5.0 as pinned in `.bun-version`. To work on the template itself:
 
 ```sh
 git clone https://github.com/MrBrunoWolff/minimal-mcp-server.git
@@ -26,7 +41,7 @@ bun run build
 node dist/index.js
 ```
 
-The checkout includes the source and tests; the npm package ships the built server, client examples and documentation.
+The npm package includes the built server, generator, template source, unit tests and client examples.
 
 ## Features
 
@@ -34,7 +49,7 @@ The checkout includes the source and tests; the npm package ships the built serv
 - ESM and CommonJS builds using the official MCP SDK.
 - Unit tests and a smoke test of the built stdio server.
 
-## Scripts
+## Repository scripts
 
 | Command               | Description                                     |
 | --------------------- | ----------------------------------------------- |

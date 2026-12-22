@@ -2,32 +2,17 @@
 
 This guide will walk you through creating your first MCP (Model Context Protocol) server using this template.
 
-## Prerequisites
+## Quick start
 
-- Node.js 18 or higher
-- npm, yarn, or bun
+Use Node.js 24 or later to generate and build a project. The prebuilt stdio server supports Node.js 20 or later.
 
-## Quick Start
-
-### Method 1: Use the CLI (Recommended)
-
-```bash
-# Create a new MCP server project
-npx create-mcp-server my-awesome-mcp-server
+```sh
+npx @mrbrunowolff/minimal-mcp-server my-awesome-mcp-server --package-manager npm
 cd my-awesome-mcp-server
-
-# Start development
-bun run dev
+npm run check:ci
 ```
 
-### Method 2: Clone the Template
-
-```bash
-git clone https://github.com/your-username/minimal-mcp-server.git my-mcp-server
-cd my-mcp-server
-npm install
-bun run dev
-```
+For Bun 1.5, select `--package-manager bun`, use `bun run` instead of `npm run`, and import test helpers from `bun:test` instead of `vitest`. To work on the generator itself, see the [repository setup](../README.md#contribute-to-the-template).
 
 ## Understanding the Template Structure
 
@@ -138,7 +123,7 @@ switch (name) {
 3. Create tests in `tests/tools/hello.test.ts`:
 
 ```typescript
-import { describe, it, expect } from 'bun:test';
+import { describe, it, expect } from 'vitest';
 import { helloTool, handleHelloTool } from '../../src/tools/hello.js';
 
 describe('Hello Tool', () => {
@@ -159,7 +144,7 @@ describe('Hello Tool', () => {
 ### Running in Development Mode
 
 ```bash
-bun run dev
+npm run dev
 ```
 
 This watches for changes and rebuilds automatically.
@@ -171,35 +156,35 @@ This watches for changes and rebuilds automatically.
 npm test
 
 # Run tests in watch mode
-bun run test:watch
+npm run test:watch
 
 # Run tests with coverage
-bun run test:coverage
+npm run test:coverage
 
 # Smoke-test the built server over stdio
-bun run test:server
+npm run test:server
 ```
 
 ### Linting and Formatting
 
 ```bash
 # Check for linting issues
-bun run lint
+npm run lint
 
 # Fix linting issues
-bun run lint:fix
+npm run lint:fix
 
 # Format code
-bun run format
+npm run format
 
 # Check formatting
-bun run format:check
+npm run format:check
 ```
 
 ### Building for Production
 
 ```bash
-bun run build
+npm run build
 ```
 
 This creates optimized builds in the `dist/` directory.
@@ -211,7 +196,7 @@ Once your server is built, you can integrate it with Claude Desktop:
 1. Build your server:
 
    ```bash
-   bun run build
+   npm run build
    ```
 
 2. Find your Claude Desktop config file:

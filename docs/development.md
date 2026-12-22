@@ -12,7 +12,7 @@
 ├── examples/
 │   ├── README.md                  # Claude Desktop setup notes
 │   └── claude_desktop_config.json # Example client config
-├── scripts/test-server.ts         # Stdio smoke test for dist/index.js
+├── scripts/test-server.mjs         # Stdio smoke test for dist/index.js
 ├── src/
 │   ├── index.ts                   # Entry point: stdio transport
 │   ├── server.ts                  # Server setup and tool registration
@@ -50,7 +50,7 @@ Build the server, then point your MCP client at `dist/index.js` with an absolute
 }
 ```
 
-`bun run test:server` checks that the built server starts and prints a matching config with your local path filled in. See [examples/](../examples/) and [docs/GETTING_STARTED.md](../docs/GETTING_STARTED.md) for more.
+`bun run test:server` starts the built server under Node, initializes an MCP client, and verifies both example tools. In a generated npm project, use `npm run test:server`. See [examples/](../examples/) and [docs/GETTING_STARTED.md](../docs/GETTING_STARTED.md) for more.
 
 To add a tool, create it in `src/tools/`, then add it to the `ListToolsRequestSchema` list and the `CallToolRequestSchema` switch in `src/server.ts`.
 
