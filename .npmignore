@@ -21,11 +21,9 @@ tests/
 scripts/
 
 # Config files
-.eslintrc.json
 .prettierrc
 tsconfig.json
 vite.config.ts
-vitest.config.ts
 CONTRIBUTING.md
 PROJECT_SUMMARY.md
 
