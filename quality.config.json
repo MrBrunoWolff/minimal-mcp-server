@@ -5,7 +5,7 @@
   "stages": {
     "code": [
       ["node", "--test", "scripts/publish-npm.test.mjs"],
-      ["bun", "run", "lint"],
+      ["bun", "run", "check"],
       ["bun", "run", "format:check"],
       ["bun", "run", "build"],
       ["bun", "run", "test"],

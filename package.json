@@ -30,7 +30,9 @@
     "licenses": "bun pm licenses --prod",
     "check:ci": "node scripts/quality.mjs",
     "check:code": "node scripts/quality.mjs code",
-    "check:security": "node scripts/quality.mjs security"
+    "check:security": "node scripts/quality.mjs security",
+    "knip": "knip --treat-config-hints-as-errors",
+    "check": "bun run lint && bun run knip"
   },
   "keywords": [
     "mcp",
@@ -77,12 +79,18 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "knip": "6.57.0"
   },
   "engines": {
     "node": ">=20"
   },
   "overrides": {
     "zod": "4.6.7"
+  },
+  "knip": {
+    "entry": [
+      "scripts/check-package.mjs"
+    ]
   }
 }

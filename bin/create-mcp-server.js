@@ -60,6 +60,7 @@ Object.assign(pkg, {
   description: `MCP server for ${name}`,
 });
 delete pkg.scripts.prepublishOnly;
+delete pkg.knip;
 
 // Never remove an existing project or a partially installed project on failure.
 fs.mkdirSync(target);
@@ -107,6 +108,7 @@ if (pm === 'bun') {
     test: 'vitest run',
     'test:watch': 'vitest',
     'test:coverage': 'vitest run --coverage',
+    check: 'npm run lint && npm run knip',
     lint: 'oxlint --deny-warnings',
     'lint:fix': 'oxlint --fix',
     format: 'oxfmt --write .',
